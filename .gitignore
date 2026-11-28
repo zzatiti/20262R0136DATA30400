@@ -15,3 +15,6 @@ __pycache__/
 
 # Temporary files
 *.log
+data/
+*.json
+.ipynb_checkpoints/
