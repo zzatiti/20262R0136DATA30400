@@ -1,0 +1,17 @@
+# Dataset
+data/
+
+# Model files
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+
+# Environment
+.env
+__pycache__/
+.ipynb_checkpoints/
+
+# Temporary files
+*.log
