@@ -1,6 +1,6 @@
 import json
 import random
-
+import csv
 import numpy as np
 import torch
 import nltk
@@ -77,3 +77,13 @@ def recall_at_10(run, gold):
         predictions = run.get(query_id, [])
         scores.append(1 if correct_item in predictions[:10] else 0)
     return sum(scores) / len(scores)
+
+def write_submission(path, test_ids, ranked_item_ids):
+    header = ["query_id"] + [f"item_id_{k}" for k in range(1, 11)]
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        for q, ids in zip(test_ids, ranked_item_ids):
+            ids = list(ids)[:10]
+            assert len(set(ids)) == 10
+            w.writerow([q] + ids)
