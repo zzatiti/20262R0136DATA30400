@@ -87,3 +87,13 @@ def write_submission(path, test_ids, ranked_item_ids):
             ids = list(ids)[:10]
             assert len(set(ids)) == 10
             w.writerow([q] + ids)
+
+def dense_search(q_emb, doc_emb, k=100, batch=500):
+    all_top = []
+    for s in range(0, len(q_emb), batch):
+        scores = q_emb[s:s+batch] @ doc_emb.T
+        top_idx = np.argpartition(scores, -k, axis=1)[:, -k:]
+        top_scores = np.take_along_axis(scores, top_idx, axis=1)
+        order = np.argsort(-top_scores, axis=1)
+        all_top.append(np.take_along_axis(top_idx, order, axis=1))
+    return np.vstack(all_top)
