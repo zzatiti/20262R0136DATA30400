@@ -79,8 +79,7 @@ All experiments use random seed 42, including Python, NumPy, PyTorch, the 90/10 
 The fine-tuned Contriever v2 checkpoint is too large to include in the GitHub repository.
 
 Download it here:
-
-**[Google Drive — Fine-tuned Contriever v2]
+https://drive.google.com/drive/folders/1bfELz2GGwvgbeQOvrEwlBKrXY3p8FQuy?usp=sharing
 
 After downloading, extract or place the checkpoint in:
 outputs/
